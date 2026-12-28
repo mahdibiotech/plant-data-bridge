@@ -4,6 +4,8 @@
 
 **Federated BrAPI harvesting, normalization, enrichment and search for plant research data**
 
+[![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/) [![Java](https://img.shields.io/badge/Java-21-ED8B00?logo=openjdk&logoColor=white)](https://www.java.com/) [![Spring Boot](https://img.shields.io/badge/Spring_Boot-REST_API-6DB33F?logo=springboot&logoColor=white)](https://spring.io/projects/spring-boot) [![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)](https://www.docker.com/) [![Elasticsearch](https://img.shields.io/badge/Elasticsearch-8-005571?logo=elasticsearch&logoColor=white)](https://www.elastic.co/elasticsearch)
+
 PlantDataBridge is a lightweight prototype for federating heterogeneous plant research datasets exposed through **BrAPI** endpoints.
 
 The project was designed around interoperability challenges similar to those addressed by plant research infrastructures such as **FAIDARE / URGI**: harvesting distributed data sources, normalizing metadata into a common model, enriching records through related BrAPI resources, indexing them in **Elasticsearch**, and exposing them through a **Spring Boot REST API**.
@@ -26,7 +28,15 @@ The goal is not to reproduce FAIDARE, but to build a compact technical demonstra
 
 ---
 
-# Architecture
+## Architecture
+
+```mermaid
+flowchart TD
+  A[BrAPI v2 sources<br/>Test Server · Cassavabase] --> B[Python ETL<br/>Extract · Validate · Normalize · Enrich]
+  B --> C[Common Study Model<br/>Federated IDs · Metadata · Provenance]
+  C --> D[(Elasticsearch<br/>Federated index)]
+  D --> E[Spring Boot REST API<br/>/api/health · /api/search]
+```
 
 ```text
                        External BrAPI sources
