@@ -1,3 +1,5 @@
+[🇬🇧 English](README.md) · [🇫🇷 Français](README.fr.md)
+
 # PlantDataBridge 🌱
 
 **Federated BrAPI harvesting, normalization, enrichment and search for plant research data**
