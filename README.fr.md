@@ -4,11 +4,21 @@
 
 **Fédération, normalisation, enrichissement et recherche de données de recherche végétale via BrAPI.**
 
+[![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/) [![Java](https://img.shields.io/badge/Java-21-ED8B00?logo=openjdk&logoColor=white)](https://www.java.com/) [![Spring Boot](https://img.shields.io/badge/Spring_Boot-API_REST-6DB33F?logo=springboot&logoColor=white)](https://spring.io/projects/spring-boot) [![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)](https://www.docker.com/) [![Elasticsearch](https://img.shields.io/badge/Elasticsearch-8-005571?logo=elasticsearch&logoColor=white)](https://www.elastic.co/elasticsearch)
+
 PlantDataBridge est un prototype léger qui fédère des jeux de données hétérogènes issus de plateformes de recherche végétale exposant des endpoints BrAPI.
 
 Le projet explore des problématiques d’interopérabilité proches de celles rencontrées dans des infrastructures telles que FAIDARE / URGI : collecter des sources distribuées, normaliser les métadonnées dans un modèle commun, enrichir les enregistrements à partir de ressources BrAPI liées, indexer les données dans Elasticsearch et les exposer via une API REST Spring Boot. Il ne vise pas à reproduire FAIDARE.
 
 ## Architecture
+
+```mermaid
+flowchart TD
+  A[Sources BrAPI v2<br/>Test Server · Cassavabase] --> B[ETL Python<br/>Extraction · Validation · Normalisation · Enrichissement]
+  B --> C[Modèle commun d’études<br/>Identifiants fédérés · Métadonnées · Provenance]
+  C --> D[(Elasticsearch<br/>Index fédéré)]
+  D --> E[API REST Spring Boot<br/>/api/health · /api/search]
+```
 
 Sources BrAPI externes (BrAPI Test Server, Cassavabase et sources futures) → ETL Python (extraction, validation, normalisation, enrichissement, provenance) → modèle commun d’études → index Elasticsearch → API REST Spring Boot.
 
